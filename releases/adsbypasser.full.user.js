@@ -3,7 +3,7 @@
 // @namespace      AdsBypasser
 // @description    Bypass Ads
 // @author         AdsBypasser Team
-// @version        8.33.0
+// @version        8.34.0
 // @license        BSD-3-Clause
 // @homepageURL    https://adsbypasser.github.io/
 // @supportURL     https://github.com/adsbypasser/adsbypasser/issues
@@ -42,6 +42,7 @@
 // @match          *://*.a2zapk.io/*
 // @match          *://*.adfoc.us/*
 // @match          *://*.adshnk.com/*
+// @match          *://*.african18.com/*
 // @match          *://*.ai18.pics/*
 // @match          *://*.aixxx.vip/*
 // @match          *://*.anchoreth.com/*
@@ -64,9 +65,11 @@
 // @match          *://*.cnxxx.org/*
 // @match          *://*.colombian18.com/*
 // @match          *://*.cosplaytele.vip/*
+// @match          *://*.cowgirl18.vip/*
 // @match          *://*.cpmlink.net/*
 // @match          *://*.croea.com/*
 // @match          *://*.cubeupload.com/*
+// @match          *://*.cumshotvid.vip/*
 // @match          *://*.cute-porn.com/*
 // @match          *://*.cuttty.com/*
 // @match          *://*.cuty.io/*
@@ -84,6 +87,8 @@
 // @match          *://*.fc2ppv.vip/*
 // @match          *://*.fir3.net/*
 // @match          *://*.forumdinheiro.com/*
+// @match          *://*.french18.com/*
+// @match          *://*.german18.com/*
 // @match          *://*.get-click2.blogspot.com/*
 // @match          *://*.giantxporn.com/*
 // @match          *://*.giphy.com/*
@@ -124,7 +129,6 @@
 // @match          *://*.imgfrost.net/*
 // @match          *://*.imghit.com/*
 // @match          *://*.imgouskel.sbs/*
-// @match          *://*.imgpulse.top/*
 // @match          *://*.imgpv.com/*
 // @match          *://*.imgtraffic.com/*
 // @match          *://*.imgxxt.in/*
@@ -198,6 +202,7 @@
 // @match          *://*.sht-link.com/*
 // @match          *://*.similarsites.com/*
 // @match          *://*.simpcity.cr/*
+// @match          *://*.spanish18.vip/*
 // @match          *://*.spaste.com/*
 // @match          *://*.stits.vip/*
 // @match          *://*.supercheats.com/*
@@ -2081,7 +2086,6 @@
       host: [
         /^(img\.)?trafficimage\.club$/,
         /^img\.javstore\.net$/,
-        /^imgpulse\.top$/,
         /^imgxxt\.in$/,
         /^lookmyimg\.com$/,
         /^orangepix\.is$/,
@@ -2216,9 +2220,9 @@
       host: /^goonbox\.cr$/,
     },
     async ready() {
-      await _.wait(1000);
-      const a = $("img.max-w-full");
-      await $.openImage(a.src);
+      await _.wait(300);
+      const a = $(".btn-primary");
+      await $.openLink(a.href);
     },
   });
   _.register({
@@ -2436,6 +2440,7 @@
     rule: [
       "https://2minx.com/upload/en/*",
       "https://3sporn.com/s/en/*",
+      "https://african18.com/a/en/*",
       "https://ai18.pics/upload/en/*",
       "https://aixxx.vip/upload/en/*",
       "https://anime-jav.vip/upload/en/*",
@@ -2449,10 +2454,14 @@
       "https://cnxxx.org/upload/en/*",
       "https://colombian18.com/c/en/*",
       "https://cosplaytele.vip/upload/en/*",
+      "https://cowgirl18.vip/c/en/*",
+      "https://cumshotvid.vip/c/en/*",
       "https://cute-porn.com/c/en/*",
       "https://fc2ppv.me/upload/en/*",
       "https://fc2ppv.stream/upload/en/*",
       "https://fc2ppv.vip/upload/en/*",
+      "https://french18.com/f/en/*",
+      "https://german18.com/g/en/*",
       "https://giantxporn.com/g/en/*",
       "https://girlxxx.vip/upload/en/*",
       "https://hentai-manga.org/upload/en/*",
@@ -2479,6 +2488,7 @@
       "https://russian18.vip/upload/en/*",
       "https://s-porn.com/upload/en/*",
       "https://sht-link.com/upload/en/*",
+      "https://spanish18.vip/s/en/*",
       "https://stits.vip/s/en/*",
       "https://thaiav.org/upload/en/*",
       "https://tight-pussy.com/t/en/*",

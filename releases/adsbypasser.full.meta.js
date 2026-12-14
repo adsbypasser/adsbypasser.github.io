@@ -3,7 +3,7 @@
 // @namespace      AdsBypasser
 // @description    Bypass Ads
 // @author         AdsBypasser Team
-// @version        8.33.0
+// @version        8.34.0
 // @license        BSD-3-Clause
 // @homepageURL    https://adsbypasser.github.io/
 // @supportURL     https://github.com/adsbypasser/adsbypasser/issues
@@ -42,6 +42,7 @@
 // @match          *://*.a2zapk.io/*
 // @match          *://*.adfoc.us/*
 // @match          *://*.adshnk.com/*
+// @match          *://*.african18.com/*
 // @match          *://*.ai18.pics/*
 // @match          *://*.aixxx.vip/*
 // @match          *://*.anchoreth.com/*
@@ -64,9 +65,11 @@
 // @match          *://*.cnxxx.org/*
 // @match          *://*.colombian18.com/*
 // @match          *://*.cosplaytele.vip/*
+// @match          *://*.cowgirl18.vip/*
 // @match          *://*.cpmlink.net/*
 // @match          *://*.croea.com/*
 // @match          *://*.cubeupload.com/*
+// @match          *://*.cumshotvid.vip/*
 // @match          *://*.cute-porn.com/*
 // @match          *://*.cuttty.com/*
 // @match          *://*.cuty.io/*
@@ -84,6 +87,8 @@
 // @match          *://*.fc2ppv.vip/*
 // @match          *://*.fir3.net/*
 // @match          *://*.forumdinheiro.com/*
+// @match          *://*.french18.com/*
+// @match          *://*.german18.com/*
 // @match          *://*.get-click2.blogspot.com/*
 // @match          *://*.giantxporn.com/*
 // @match          *://*.giphy.com/*
@@ -124,7 +129,6 @@
 // @match          *://*.imgfrost.net/*
 // @match          *://*.imghit.com/*
 // @match          *://*.imgouskel.sbs/*
-// @match          *://*.imgpulse.top/*
 // @match          *://*.imgpv.com/*
 // @match          *://*.imgtraffic.com/*
 // @match          *://*.imgxxt.in/*
@@ -198,6 +202,7 @@
 // @match          *://*.sht-link.com/*
 // @match          *://*.similarsites.com/*
 // @match          *://*.simpcity.cr/*
+// @match          *://*.spanish18.vip/*
 // @match          *://*.spaste.com/*
 // @match          *://*.stits.vip/*
 // @match          *://*.supercheats.com/*
