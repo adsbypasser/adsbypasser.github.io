@@ -3,7 +3,7 @@
 // @namespace      AdsBypasser
 // @description    Bypass Ads
 // @author         AdsBypasser Team
-// @version        8.34.0
+// @version        8.35.0
 // @license        BSD-3-Clause
 // @homepageURL    https://adsbypasser.github.io/
 // @supportURL     https://github.com/adsbypasser/adsbypasser/issues
@@ -45,6 +45,7 @@
 // @match          *://*.african18.com/*
 // @match          *://*.ai18.pics/*
 // @match          *://*.aixxx.vip/*
+// @match          *://*.american18.vip/*
 // @match          *://*.anchoreth.com/*
 // @match          *://*.anime-jav.vip/*
 // @match          *://*.apunkasoftware.net/*
@@ -99,6 +100,7 @@
 // @match          *://*.gplinks.com/*
 // @match          *://*.guis2.com/*
 // @match          *://*.hen-tay.net/*
+// @match          *://*.hentai-games.net/*
 // @match          *://*.hentai-manga.org/*
 // @match          *://*.hentai4f.com/*
 // @match          *://*.hentaishine.com/*
@@ -181,6 +183,7 @@
 // @match          *://*.pig69.vip/*
 // @match          *://*.pilot007.org/*
 // @match          *://*.pimpandhost.com/*
+// @match          *://*.pipefitter.in/*
 // @match          *://*.pixfy.cfd/*
 // @match          *://*.pixho.st/*
 // @match          *://*.pixhost.cc/*
@@ -216,7 +219,6 @@
 // @match          *://*.trafficimage.club/*
 // @match          *://*.tribuntekno.com/*
 // @match          *://*.turboimagehost.com/*
-// @match          *://*.turkdown.com/*
 // @match          *://*.tutwuri.id/*
 // @match          *://*.umconto.com/*
 // @match          *://*.uncenav.com/*
@@ -226,6 +228,7 @@
 // @match          *://*.urlgalleries.net/*
 // @match          *://*.usersdrive.com/*
 // @match          *://*.vipr.im/*
+// @match          *://*.vplink.in/*
 // @match          *://*.xvintage.org/*
 // @match          *://*.xxpics.org/*
 // @match          *://*.xxxfans.org/*

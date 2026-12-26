@@ -3,7 +3,7 @@
 // @namespace      AdsBypasser
 // @description    Bypass Ads
 // @author         AdsBypasser Team
-// @version        8.34.0
+// @version        8.35.0
 // @license        BSD-3-Clause
 // @homepageURL    https://adsbypasser.github.io/
 // @supportURL     https://github.com/adsbypasser/adsbypasser/issues
@@ -54,6 +54,7 @@
 // @match          *://*.gplinks.com/*
 // @match          *://*.guis2.com/*
 // @match          *://*.hen-tay.net/*
+// @match          *://*.hentai-games.net/*
 // @match          *://*.icutlink.com/*
 // @match          *://*.imagetwist.netlify.app/*
 // @match          *://*.javlibrary.com/*
@@ -73,6 +74,7 @@
 // @match          *://*.otomi-games.com/*
 // @match          *://*.ouo.io/*
 // @match          *://*.ouo.press/*
+// @match          *://*.pipefitter.in/*
 // @match          *://*.rlu.ru/*
 // @match          *://*.ryuugames.com/*
 // @match          *://*.sfile.co/*
@@ -86,7 +88,6 @@
 // @match          *://*.thefileslocker.net/*
 // @match          *://*.thinfi.com/*
 // @match          *://*.tribuntekno.com/*
-// @match          *://*.turkdown.com/*
 // @match          *://*.tutwuri.id/*
 // @match          *://*.umconto.com/*
 // @match          *://*.uploadhaven.com/*
@@ -94,5 +95,6 @@
 // @match          *://*.urlcash.com/*
 // @match          *://*.urlgalleries.net/*
 // @match          *://*.usersdrive.com/*
+// @match          *://*.vplink.in/*
 // @match          *://*.yasir252.com/*
 // ==/UserScript==

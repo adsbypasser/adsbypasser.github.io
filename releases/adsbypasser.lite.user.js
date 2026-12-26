@@ -3,7 +3,7 @@
 // @namespace      AdsBypasser
 // @description    Bypass Ads
 // @author         AdsBypasser Team
-// @version        8.34.0
+// @version        8.35.0
 // @license        BSD-3-Clause
 // @homepageURL    https://adsbypasser.github.io/
 // @supportURL     https://github.com/adsbypasser/adsbypasser/issues
@@ -54,6 +54,7 @@
 // @match          *://*.gplinks.com/*
 // @match          *://*.guis2.com/*
 // @match          *://*.hen-tay.net/*
+// @match          *://*.hentai-games.net/*
 // @match          *://*.icutlink.com/*
 // @match          *://*.imagetwist.netlify.app/*
 // @match          *://*.javlibrary.com/*
@@ -73,6 +74,7 @@
 // @match          *://*.otomi-games.com/*
 // @match          *://*.ouo.io/*
 // @match          *://*.ouo.press/*
+// @match          *://*.pipefitter.in/*
 // @match          *://*.rlu.ru/*
 // @match          *://*.ryuugames.com/*
 // @match          *://*.sfile.co/*
@@ -86,7 +88,6 @@
 // @match          *://*.thefileslocker.net/*
 // @match          *://*.thinfi.com/*
 // @match          *://*.tribuntekno.com/*
-// @match          *://*.turkdown.com/*
 // @match          *://*.tutwuri.id/*
 // @match          *://*.umconto.com/*
 // @match          *://*.uploadhaven.com/*
@@ -94,6 +95,7 @@
 // @match          *://*.urlcash.com/*
 // @match          *://*.urlgalleries.net/*
 // @match          *://*.usersdrive.com/*
+// @match          *://*.vplink.in/*
 // @match          *://*.yasir252.com/*
 // ==/UserScript==
 
@@ -1413,7 +1415,7 @@
   });
   _.register({
     rule: {
-      host: /^hen-tay\.net$/,
+      host: [/^hen-tay\.net$/, /^hentai-games\.net$/],
       path: /^\/go\//,
     },
     async ready() {
@@ -1506,16 +1508,6 @@
       await _.wait(3000);
       const b = $(".btn-xs");
       b.click();
-    },
-  });
-  _.register({
-    rule: {
-      host: /^link\.turkdown\.com$/,
-    },
-    async ready() {
-      await _.wait(5000);
-      const a = $(".btn-success.btn-lg.get-link");
-      await $.openLink(a.href);
     },
   });
   _.register({
@@ -1770,6 +1762,69 @@
       b.click();
     },
   });
+  (() => {
+    const isHttpLink = (link) => {
+      if (!link) {
+        return false;
+      }
+      const rawHref = link.getAttribute("href") || "";
+      return (
+        !rawHref.startsWith("#") &&
+        !/^javascript:/i.test(rawHref) &&
+        /^https?:\/\//i.test(link.href)
+      );
+    };
+    _.register({
+      rule: {
+        host: /^(www\.)?pipefitter\.in$/,
+      },
+      async ready() {
+        const stepOneLink = $.$("#tp-snp2")?.closest("a");
+        if (isHttpLink(stepOneLink)) {
+          await _.wait(6000);
+          await $.openLink(stepOneLink.href);
+          return;
+        }
+        const stepTwoLink = $.$("#btn1");
+        if ($.$("#btn7") && isHttpLink(stepTwoLink)) {
+          await _.wait(6000);
+          document.cookie =
+            "iotes=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+          await $.openLink(stepTwoLink.href);
+        }
+      },
+    });
+    _.register({
+      rule: {
+        host: /^(www\.)?vplink\.in$/,
+        path: /^\/[^/]+$/,
+      },
+      async ready() {
+        if ($.getCookie("ab") === "1") {
+          document.cookie = "ab=2; path=/";
+        }
+        if ($.$("#get-link")) {
+          const target = await _.tryEvery(200, () => {
+            const link = $.$("#get-link");
+            if (
+              link &&
+              !link.classList.contains("disabled") &&
+              isHttpLink(link)
+            ) {
+              return link.href;
+            }
+            return _.none;
+          });
+          await $.openLink(target);
+          return;
+        }
+        const redirectLink = $.$("body > center a[href]");
+        if (isHttpLink(redirectLink)) {
+          await $.openLink(redirectLink.href);
+        }
+      },
+    });
+  })();
   _.register({
     rule: {
       host: /^download\.yasir252\.com$/,
@@ -1788,9 +1843,6 @@
     usw.alert = nop;
     usw.confirm = nop;
   }
-  function changeTitle() {
-    document.title += " - AdsBypasser";
-  }
   async function beforeDOMReady(handler) {
     const config = await dumpConfig();
     info(
@@ -1804,7 +1856,6 @@
   }
   async function afterDOMReady(handler) {
     disableLeavePrompt(usw.document.body);
-    changeTitle();
     await handler.ready();
   }
   async function main() {

@@ -3,7 +3,7 @@
 // @namespace      AdsBypasser
 // @description    Bypass Ads
 // @author         AdsBypasser Team
-// @version        8.34.0
+// @version        8.35.0
 // @license        BSD-3-Clause
 // @homepageURL    https://adsbypasser.github.io/
 // @supportURL     https://github.com/adsbypasser/adsbypasser/issues
@@ -45,6 +45,7 @@
 // @match          *://*.african18.com/*
 // @match          *://*.ai18.pics/*
 // @match          *://*.aixxx.vip/*
+// @match          *://*.american18.vip/*
 // @match          *://*.anchoreth.com/*
 // @match          *://*.anime-jav.vip/*
 // @match          *://*.apunkasoftware.net/*
@@ -99,6 +100,7 @@
 // @match          *://*.gplinks.com/*
 // @match          *://*.guis2.com/*
 // @match          *://*.hen-tay.net/*
+// @match          *://*.hentai-games.net/*
 // @match          *://*.hentai-manga.org/*
 // @match          *://*.hentai4f.com/*
 // @match          *://*.hentaishine.com/*
@@ -181,6 +183,7 @@
 // @match          *://*.pig69.vip/*
 // @match          *://*.pilot007.org/*
 // @match          *://*.pimpandhost.com/*
+// @match          *://*.pipefitter.in/*
 // @match          *://*.pixfy.cfd/*
 // @match          *://*.pixho.st/*
 // @match          *://*.pixhost.cc/*
@@ -216,7 +219,6 @@
 // @match          *://*.trafficimage.club/*
 // @match          *://*.tribuntekno.com/*
 // @match          *://*.turboimagehost.com/*
-// @match          *://*.turkdown.com/*
 // @match          *://*.tutwuri.id/*
 // @match          *://*.umconto.com/*
 // @match          *://*.uncenav.com/*
@@ -226,6 +228,7 @@
 // @match          *://*.urlgalleries.net/*
 // @match          *://*.usersdrive.com/*
 // @match          *://*.vipr.im/*
+// @match          *://*.vplink.in/*
 // @match          *://*.xvintage.org/*
 // @match          *://*.xxpics.org/*
 // @match          *://*.xxxfans.org/*
@@ -1671,7 +1674,7 @@
   });
   _.register({
     rule: {
-      host: /^hen-tay\.net$/,
+      host: [/^hen-tay\.net$/, /^hentai-games\.net$/],
       path: /^\/go\//,
     },
     async ready() {
@@ -1764,16 +1767,6 @@
       await _.wait(3000);
       const b = $(".btn-xs");
       b.click();
-    },
-  });
-  _.register({
-    rule: {
-      host: /^link\.turkdown\.com$/,
-    },
-    async ready() {
-      await _.wait(5000);
-      const a = $(".btn-success.btn-lg.get-link");
-      await $.openLink(a.href);
     },
   });
   _.register({
@@ -2028,6 +2021,69 @@
       b.click();
     },
   });
+  (() => {
+    const isHttpLink = (link) => {
+      if (!link) {
+        return false;
+      }
+      const rawHref = link.getAttribute("href") || "";
+      return (
+        !rawHref.startsWith("#") &&
+        !/^javascript:/i.test(rawHref) &&
+        /^https?:\/\//i.test(link.href)
+      );
+    };
+    _.register({
+      rule: {
+        host: /^(www\.)?pipefitter\.in$/,
+      },
+      async ready() {
+        const stepOneLink = $.$("#tp-snp2")?.closest("a");
+        if (isHttpLink(stepOneLink)) {
+          await _.wait(6000);
+          await $.openLink(stepOneLink.href);
+          return;
+        }
+        const stepTwoLink = $.$("#btn1");
+        if ($.$("#btn7") && isHttpLink(stepTwoLink)) {
+          await _.wait(6000);
+          document.cookie =
+            "iotes=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+          await $.openLink(stepTwoLink.href);
+        }
+      },
+    });
+    _.register({
+      rule: {
+        host: /^(www\.)?vplink\.in$/,
+        path: /^\/[^/]+$/,
+      },
+      async ready() {
+        if ($.getCookie("ab") === "1") {
+          document.cookie = "ab=2; path=/";
+        }
+        if ($.$("#get-link")) {
+          const target = await _.tryEvery(200, () => {
+            const link = $.$("#get-link");
+            if (
+              link &&
+              !link.classList.contains("disabled") &&
+              isHttpLink(link)
+            ) {
+              return link.href;
+            }
+            return _.none;
+          });
+          await $.openLink(target);
+          return;
+        }
+        const redirectLink = $.$("body > center a[href]");
+        if (isHttpLink(redirectLink)) {
+          await $.openLink(redirectLink.href);
+        }
+      },
+    });
+  })();
   _.register({
     rule: {
       host: /^download\.yasir252\.com$/,
@@ -2220,7 +2276,7 @@
       host: /^goonbox\.cr$/,
     },
     async ready() {
-      await _.wait(300);
+      await _.wait(600);
       const a = $(".btn-primary");
       await $.openLink(a.href);
     },
@@ -2443,6 +2499,7 @@
       "https://african18.com/a/en/*",
       "https://ai18.pics/upload/en/*",
       "https://aixxx.vip/upload/en/*",
+      "https://american18.vip/a/en/*",
       "https://anime-jav.vip/upload/en/*",
       "https://bbcuck.com/upload/en/*",
       "https://brazilian18.com/b/en/*",
@@ -2665,9 +2722,6 @@
     usw.alert = nop;
     usw.confirm = nop;
   }
-  function changeTitle() {
-    document.title += " - AdsBypasser";
-  }
   async function beforeDOMReady(handler) {
     const config = await dumpConfig();
     info(
@@ -2681,7 +2735,6 @@
   }
   async function afterDOMReady(handler) {
     disableLeavePrompt(usw.document.body);
-    changeTitle();
     await handler.ready();
   }
   async function main() {
